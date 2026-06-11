@@ -687,8 +687,8 @@ class Player(Actor):
         self._game_ref.quests.on_explore(biome)
 
     def env_update(self, dt):
-        hunger_rate = 4 - self.skills.bonus("survival")
-        thirst_rate = 5 - self.skills.bonus("survival") * 0.5
+        hunger_rate = 0.3
+        thirst_rate = 0.4
         self.hunger = max(0, self.hunger - hunger_rate * dt)
         self.thirst = max(0, self.thirst - thirst_rate * dt)
         if self.hunger == 0:
